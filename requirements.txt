@@ -6,3 +6,5 @@ numpy<2
 mediapipe==0.10.21
 kaggle
 pytest
+
+gunicorn
