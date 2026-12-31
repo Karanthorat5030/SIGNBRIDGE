@@ -1,0 +1,17 @@
+@"
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.db
+.env
+.env.*
+.vscode/
+.idea/
+.pytest_cache/
+.DS_Store
+dataset/
+"@ | Set-Content .gitignore
+templates/index_backup.html
+dataset_audit_report.json
+duplicate_audit_report.json
