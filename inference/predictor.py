@@ -49,10 +49,10 @@ class Predictor:
 
         self.mapping = json.loads(mapping_path.read_text())
 
-        self.alphabet_classes = [
-            str(i) for i in range(1, 10)
-        ] + list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+        # ALPHABET MODE: A-Z ONLY
+        self.alphabet_classes = list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
 
+        # NUMBER MODE: 1-9 ONLY
         self.number_classes = [
             str(i) for i in range(1, 10)
         ]
@@ -145,11 +145,15 @@ class Predictor:
 
             probabilities = torch.softmax(output, dim=1)[0]
 
-            allowed_classes = (
-                self.number_classes
-                if mode == "number"
-                else self.alphabet_classes
-            )
+            # MODE-WISE CLASS FILTERING
+            if mode == "alphabet":
+                allowed_classes = self.alphabet_classes
+
+            elif mode == "number":
+                allowed_classes = self.number_classes
+
+            else:
+                raise ValueError("Invalid recognition mode.")
 
             valid_indices = [
                 self.class_indices[name]
