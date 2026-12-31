@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -8,29 +8,20 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 
 <style>
 :root{
  --bg:#070d1b;
  --panel:#101b30;
- --panel2:#14233c;
  --cyan:#00e5ff;
- --blue:#3988ff;
  --text:#e8f4ff;
  --muted:#8195b3;
  --green:#00e59b;
 }
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Inter,sans-serif;
-}
-.navbar{
- background:#0b1426;border-bottom:1px solid #1c3150;
- padding:15px 25px;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,sans-serif}
+.navbar{background:#0b1426;border-bottom:1px solid #1c3150;padding:15px 25px}
 .brand{font-size:22px;font-weight:800;letter-spacing:2px}
 .brand span{color:var(--cyan)}
 .status{color:var(--green);font-size:12px}
@@ -40,83 +31,33 @@ body{
 .panel{
  background:linear-gradient(145deg,#111f36,#0d1729);
  border:1px solid #213958;border-radius:16px;
- padding:19px;height:100%;
- box-shadow:0 8px 30px #0003;
+ padding:19px;height:100%;box-shadow:0 8px 30px #0003
 }
-.panel-title{
- font-size:14px;font-weight:700;margin-bottom:16px;
- display:flex;justify-content:space-between;align-items:center;
-}
-.badge-live{
- color:var(--green);background:#00e59b18;
- border:1px solid #00e59b55;padding:5px 10px;border-radius:20px;
- font-size:10px;
-}
-.camera-wrap{
- background:#030812;border-radius:13px;overflow:hidden;
- position:relative;min-height:300px;
- display:flex;align-items:center;justify-content:center;
-}
-#video{
- width:100%;height:350px;object-fit:cover;
- transform:scaleX(-1);display:none;
-}
+.panel-title{font-size:14px;font-weight:700;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+.badge-live{color:var(--green);background:#00e59b18;border:1px solid #00e59b55;padding:5px 10px;border-radius:20px;font-size:10px}
+.camera-wrap{background:#030812;border-radius:13px;overflow:hidden;position:relative;min-height:300px;display:flex;align-items:center;justify-content:center}
+#video{width:100%;height:350px;object-fit:cover;transform:scaleX(-1);display:none}
 #placeholder{text-align:center;color:var(--muted)}
 #placeholder .icon{font-size:55px;color:var(--cyan)}
-.camera-label{
- position:absolute;bottom:12px;left:12px;
- background:#071323cc;padding:7px 12px;
- border-radius:8px;font-size:11px;
-}
-.btn-main{
- background:linear-gradient(90deg,#007fbb,#00c8df);
- border:0;color:white;border-radius:9px;
- padding:10px 17px;font-weight:700;
-}
+.camera-label{position:absolute;bottom:12px;left:12px;background:#071323cc;padding:7px 12px;border-radius:8px;font-size:11px}
+.btn-main{background:linear-gradient(90deg,#007fbb,#00c8df);border:0;color:white;border-radius:9px;padding:10px 17px;font-weight:700}
 .btn-main:hover{filter:brightness(1.15);color:white}
-.btn-outline{
- border:1px solid #355173;color:#c8d8ef;
- border-radius:9px;padding:9px 14px;background:transparent;
-}
+.btn-outline{border:1px solid #355173;color:#c8d8ef;border-radius:9px;padding:9px 14px;background:transparent}
 .btn-outline:hover{background:#193452;color:white}
-.mode{
- background:#101e33;border:1px solid #29415e;
- padding:15px;border-radius:12px;cursor:pointer;
- transition:.2s;height:100%;
-}
-.mode.active{
- border-color:var(--cyan);
- background:#07334866;
- box-shadow:0 0 15px #00dfff22;
-}
+.mode{background:#101e33;border:1px solid #29415e;padding:15px;border-radius:12px;cursor:pointer;transition:.2s;height:100%}
+.mode.active{border-color:var(--cyan);background:#07334866;box-shadow:0 0 15px #00dfff22}
 .mode h6{font-weight:700;font-size:14px}
 .mode p{font-size:11px;color:var(--muted);margin:0}
-.mode .mode-icon{font-size:24px;margin-bottom:8px}
-.result-label{
- font-size:38px;font-weight:800;color:var(--cyan);
- min-height:55px;overflow-wrap:anywhere;
-}
-.confidence{
- height:9px;background:#263650;border-radius:20px;overflow:hidden;
-}
-#confidenceBar{
- height:100%;width:0%;
- background:linear-gradient(90deg,#007bff,#00e5ff);
- transition:width .3s;
-}
-.metric{
- background:#12213a;border-radius:12px;padding:15px;
-}
+.mode-icon{font-size:24px;margin-bottom:8px}
+.result-label{font-size:38px;font-weight:800;color:var(--cyan);min-height:55px;overflow-wrap:anywhere}
+.confidence{height:9px;background:#263650;border-radius:20px;overflow:hidden}
+#confidenceBar{height:100%;width:0%;background:linear-gradient(90deg,#007bff,#00e5ff);transition:width .3s}
+.metric{background:#12213a;border-radius:12px;padding:15px}
 .metric strong{font-size:24px;color:var(--cyan)}
 .metric small{display:block;color:var(--muted);font-size:11px}
-#avatar{
- height:290px;width:100%;background:#050c19;
- border-radius:12px;overflow:hidden;
-}
-textarea,select,input[type=range]{
- background:#0a1629!important;color:white!important;
- border:1px solid #2a4160!important;
-}
+#avatar{display:none!important} .panel:has(#avatar){display:none!important}
+
+textarea,select,input[type=range]{background:#0a1629!important;color:white!important;border:1px solid #2a4160!important}
 textarea{min-height:100px!important}
 .form-control::placeholder{color:#71839d}
 .history-table{font-size:12px}
@@ -136,241 +77,256 @@ textarea{min-height:100px!important}
 
 <nav class="navbar d-flex justify-content-between">
  <div class="brand">SIGN<span>BRIDGE</span></div>
- <div class="status">● AI SYSTEM <span id="systemStatus">INITIALIZING</span></div>
+ <div class="status">â— AI SYSTEM <span id="systemStatus">INITIALIZING</span></div>
 </nav>
 
 <div class="container-fluid">
 
- <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
-  <div>
-   <div class="heading">AI Command Center</div>
-   <div class="subheading">Indian Sign Language Recognition & Communication System</div>
-  </div>
-  <div class="subheading">LIVE INTELLIGENCE DASHBOARD</div>
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+ <div>
+  <div class="heading">AI Command Center</div>
+  <div class="subheading">Indian Sign Language Recognition & Communication System</div>
+ </div>
+ <div class="subheading">LIVE INTELLIGENCE DASHBOARD</div>
+</div>
+
+<div class="row g-3 mb-3">
+
+<div class="col-lg-8">
+<div class="panel">
+ <div class="panel-title">
+  <span>ðŸ“· LIVE CAMERA FEED</span>
+  <span class="badge-live" id="cameraStatus">CAMERA OFFLINE</span>
  </div>
 
- <div class="row g-3 mb-3">
-
-  <div class="col-lg-8">
-   <div class="panel">
-    <div class="panel-title">
-     <span>📷 LIVE CAMERA FEED</span>
-     <span class="badge-live" id="cameraStatus">CAMERA OFFLINE</span>
-    </div>
-
-    <div class="camera-wrap">
-     <video id="video" autoplay muted playsinline></video>
-     <div id="placeholder">
-      <div class="icon">⌁</div>
-      <h6>Camera is waiting</h6>
-      <small>Start camera to begin recognition</small>
-     </div>
-     <div class="camera-label">SIGNBRIDGE VISION ENGINE</div>
-    </div>
-
-    <div class="d-flex gap-2 flex-wrap mt-3">
-     <button class="btn-main" onclick="startCamera()">▶ Start Camera</button>
-     <button class="btn-outline" onclick="stopCamera()">■ Stop</button>
-     <button class="btn-outline" onclick="resetRecognition()">↻ Reset</button>
-    </div>
-   </div>
+ <div class="camera-wrap">
+  <video id="video" autoplay muted playsinline></video>
+  <div id="placeholder">
+   <div class="icon">âŒ</div>
+   <h6>Camera is waiting</h6>
+   <small>Start camera to begin recognition</small>
   </div>
-
-  <div class="col-lg-4">
-   <div class="panel">
-    <div class="panel-title">
-     <span>🖐 LIVE 3D HAND AVATAR</span>
-     <span class="badge-live" id="handStatus">SEARCHING</span>
-    </div>
-    <div id="avatar"></div>
-    <div class="subheading mt-2" id="handInfo">
-     Waiting for hand landmarks...
-    </div>
-   </div>
-  </div>
-
+  <div class="camera-label">SIGNBRIDGE VISION ENGINE</div>
  </div>
 
- <div class="row g-3 mb-3">
+ <div class="d-flex gap-2 flex-wrap mt-3">
+  <button class="btn-main" onclick="startCamera()">â–¶ Start Camera</button>
+  <button class="btn-outline" onclick="stopCamera()">â–  Stop</button>
+  <button class="btn-outline" onclick="resetRecognition()">â†» Reset</button>
+ </div>
+</div>
+</div>
 
-  <div class="col-lg-8">
-   <div class="panel">
-    <div class="panel-title">RECOGNITION MODE</div>
-    <div class="row g-2">
-     <div class="col-md-4">
-      <div class="mode active" id="modeAlphabet" onclick="setMode('alphabet')">
-       <div class="mode-icon">🔤</div>
-       <h6>Alphabet</h6>
-       <p>26 English letters</p>
-      </div>
-     </div>
-     <div class="col-md-4">
-      <div class="mode" id="modeNumber" onclick="setMode('number')">
-       <div class="mode-icon">🔢</div>
-       <h6>Numbers</h6>
-       <p>1–9 recognition</p>
-      </div>
-     </div>
-     <div class="col-md-4">
-      <div class="mode" id="modeWord" onclick="setMode('word')">
-       <div class="mode-icon">💬</div>
-       <h6>Word Signs</h6>
-       <p>61 trained signs</p>
-      </div>
-     </div>
-    </div>
+<div class="col-lg-4">
+<div class="panel">
+ <div class="panel-title">
+  <span>ðŸ– LIVE 3D HAND AVATAR</span>
+  <span class="badge-live" id="handStatus">SEARCHING</span>
+ </div>
+ <div id="avatar"></div>
+ <div class="subheading mt-2" id="handInfo">Waiting for hand landmarks...</div>
+</div>
+</div>
 
-    <div class="mt-3 d-flex justify-content-between align-items-center">
-     <span class="subheading">SELECTED MODE</span>
-     <strong id="selectedMode">ALPHABET RECOGNITION</strong>
-    </div>
+</div>
+
+<div class="row g-3 mb-3">
+
+<div class="col-lg-8">
+<div class="panel">
+ <div class="panel-title">RECOGNITION MODE</div>
+
+ <div class="row g-2">
+  <div class="col-md-4">
+   <div class="mode active" id="modeAlphabet" onclick="setMode('alphabet')">
+    <div class="mode-icon">ðŸ”¤</div>
+    <h6>Alphabet</h6>
+    <p>26 English letters</p>
    </div>
   </div>
 
-  <div class="col-lg-4">
-   <div class="panel">
-    <div class="panel-title">📊 AI PREDICTION</div>
-    <div class="subheading">DETECTED SIGN</div>
-    <div class="result-label" id="prediction">--</div>
-    <div class="d-flex justify-content-between mb-2">
-     <small class="subheading">Confidence</small>
-     <strong id="confidenceText">0%</strong>
-    </div>
-    <div class="confidence">
-     <div id="confidenceBar"></div>
-    </div>
-    <div class="d-flex justify-content-between mt-3">
-     <small class="subheading">Inference time</small>
-     <strong id="inferenceTime">-- ms</strong>
-    </div>
-    <button class="btn-main w-100 mt-3" onclick="addSign()">＋ Add to Sentence</button>
-    <div class="subheading mt-2" id="predictionMessage">Waiting for prediction...</div>
+  <div class="col-md-4">
+   <div class="mode" id="modeNumber" onclick="setMode('number')">
+    <div class="mode-icon">ðŸ”¢</div>
+    <h6>Numbers</h6>
+    <p>1â€“9 recognition</p>
    </div>
   </div>
 
+  <div class="col-md-4">
+   <div class="mode" id="modeWord" onclick="setMode('word')">
+    <div class="mode-icon">ðŸ’¬</div>
+    <h6>Word Signs</h6>
+    <p>61 trained signs</p>
+   </div>
+  </div>
  </div>
 
- <div class="row g-3 mb-3">
+ <div class="mt-3 d-flex justify-content-between align-items-center">
+  <span class="subheading">SELECTED MODE</span>
+  <strong id="selectedMode">ALPHABET RECOGNITION</strong>
+ </div>
+</div>
+</div>
 
-  <div class="col-lg-6">
-   <div class="panel">
-    <div class="panel-title">✍ SENTENCE BUILDER</div>
-    <textarea id="sentence" class="form-control" placeholder="Recognized signs will appear here..."></textarea>
-    <div class="d-flex flex-wrap gap-2 mt-3">
-     <button class="btn-main" onclick="speakSentence()">🔊 Speak</button>
-     <button class="btn-outline" onclick="removeLast()">Undo</button>
-     <button class="btn-outline" onclick="clearSentence()">Clear</button>
-     <button class="btn-outline" onclick="copySentence()">Copy</button>
-    </div>
-   </div>
-  </div>
+<div class="col-lg-4">
+<div class="panel">
+ <div class="panel-title">ðŸ“Š AI PREDICTION</div>
+ <div class="subheading">DETECTED SIGN</div>
+ <div class="result-label" id="prediction">--</div>
 
-  <div class="col-lg-6">
-   <div class="panel">
-    <div class="panel-title">🎙 VOICE ASSISTANT</div>
-    <p class="subheading">Convert speech into text using your microphone.</p>
-    <select id="language" class="form-select mb-3">
-     <option value="en-IN">English (India)</option>
-     <option value="hi-IN">Hindi</option>
-     <option value="mr-IN">Marathi</option>
-    </select>
-    <button class="btn-main" onclick="startSpeechRecognition()">🎤 Start Speaking</button>
-    <div class="mt-3 subheading" id="voiceStatus">Voice assistant ready.</div>
-   </div>
-  </div>
-
+ <div class="d-flex justify-content-between mb-2">
+  <small class="subheading">Confidence</small>
+  <strong id="confidenceText">0%</strong>
  </div>
 
- <div class="row g-3 mb-3">
-
-  <div class="col-md-3">
-   <div class="metric">
-    <small>TOTAL PREDICTIONS</small>
-    <strong id="totalPredictions">0</strong>
-   </div>
-  </div>
-
-  <div class="col-md-3">
-   <div class="metric">
-    <small>AVG INFERENCE TIME</small>
-    <strong id="avgTime">0 ms</strong>
-   </div>
-  </div>
-
-  <div class="col-md-3">
-   <div class="metric">
-    <small>AI DEVICE</small>
-    <strong id="device" style="font-size:17px">--</strong>
-   </div>
-  </div>
-
-  <div class="col-md-3">
-   <div class="metric">
-    <small>WORD CLASSES</small>
-    <strong id="wordClasses">--</strong>
-   </div>
-  </div>
-
+ <div class="confidence">
+  <div id="confidenceBar"></div>
  </div>
 
- <div class="row g-3">
-
-  <div class="col-lg-6">
-   <div class="panel">
-    <div class="panel-title">📈 PREDICTION ANALYTICS</div>
-    <canvas id="analyticsChart" height="190"></canvas>
-   </div>
-  </div>
-
-  <div class="col-lg-6">
-   <div class="panel">
-    <div class="panel-title">🕘 RECENT PREDICTIONS</div>
-    <div class="table-responsive">
-     <table class="table history-table">
-      <thead>
-       <tr>
-        <th>Sign</th>
-        <th>Mode</th>
-        <th>Confidence</th>
-        <th>Time</th>
-       </tr>
-      </thead>
-      <tbody id="historyBody">
-       <tr><td colspan="4">No predictions yet.</td></tr>
-      </tbody>
-     </table>
-    </div>
-   </div>
-  </div>
-
+ <div class="d-flex justify-content-between mt-3">
+  <small class="subheading">Inference time</small>
+  <strong id="inferenceTime">-- ms</strong>
  </div>
 
- <div class="footer">
-  SIGNBRIDGE · AI POWERED INDIAN SIGN LANGUAGE RECOGNITION SYSTEM
-  <br>Built with Flask · PyTorch · MediaPipe · OpenCV · Three.js
+ <button class="btn-main w-100 mt-3" onclick="addSign()">ï¼‹ Add to Sentence</button>
+ <div class="subheading mt-2" id="predictionMessage">Waiting for prediction...</div>
+</div>
+</div>
+
+</div>
+
+<div class="row g-3 mb-3">
+
+<div class="col-lg-6">
+<div class="panel">
+ <div class="panel-title">âœ SENTENCE BUILDER</div>
+ <textarea id="sentence" class="form-control" placeholder="Recognized signs will appear here..."></textarea>
+
+ <div class="d-flex flex-wrap gap-2 mt-3">
+  <button class="btn-main" onclick="speakSentence()">ðŸ”Š Speak</button>
+  <button class="btn-outline" onclick="removeLast()">Undo</button>
+  <button class="btn-outline" onclick="clearSentence()">Clear</button>
+  <button class="btn-outline" onclick="copySentence()">Copy</button>
  </div>
+</div>
+</div>
+
+<div class="col-lg-6">
+<div class="panel">
+ <div class="panel-title">ðŸŽ™ VOICE ASSISTANT</div>
+ <p class="subheading">Convert speech into text using your microphone.</p>
+
+ <select id="language" class="form-select mb-3">
+  <option value="en-IN">English (India)</option>
+  <option value="hi-IN">Hindi</option>
+  <option value="mr-IN">Marathi</option>
+ </select>
+
+ <button class="btn-main" onclick="startSpeechRecognition()">ðŸŽ¤ Start Speaking</button>
+ <div class="mt-3 subheading" id="voiceStatus">Voice assistant ready.</div>
+</div>
+</div>
+
+</div>
+
+<div class="row g-3 mb-3">
+
+<div class="col-md-3">
+ <div class="metric">
+  <small>TOTAL PREDICTIONS</small>
+  <strong id="totalPredictions">0</strong>
+ </div>
+</div>
+
+<div class="col-md-3">
+ <div class="metric">
+  <small>AVG INFERENCE TIME</small>
+  <strong id="avgTime">0 ms</strong>
+ </div>
+</div>
+
+<div class="col-md-3">
+ <div class="metric">
+  <small>AI DEVICE</small>
+  <strong id="device" style="font-size:17px">--</strong>
+ </div>
+</div>
+
+<div class="col-md-3">
+ <div class="metric">
+  <small>WORD CLASSES</small>
+  <strong id="wordClasses">--</strong>
+ </div>
+</div>
+
+</div>
+
+<div class="row g-3">
+
+<div class="col-lg-6">
+<div class="panel">
+ <div class="panel-title">ðŸ“ˆ PREDICTION ANALYTICS</div>
+ <canvas id="analyticsChart" height="190"></canvas>
+</div>
+</div>
+
+<div class="col-lg-6">
+<div class="panel">
+ <div class="panel-title">ðŸ•˜ RECENT PREDICTIONS</div>
+
+ <div class="table-responsive">
+  <table class="table history-table">
+   <thead>
+    <tr>
+     <th>Sign</th>
+     <th>Mode</th>
+     <th>Confidence</th>
+     <th>Time</th>
+    </tr>
+   </thead>
+   <tbody id="historyBody">
+    <tr><td colspan="4">No predictions yet.</td></tr>
+   </tbody>
+  </table>
+ </div>
+</div>
+</div>
+
+</div>
+
+<div class="footer">
+ SIGNBRIDGE Â· AI POWERED INDIAN SIGN LANGUAGE RECOGNITION SYSTEM
+ <br>Built with Flask Â· PyTorch Â· MediaPipe Â· OpenCV Â· Three.js
+</div>
 
 </div>
 
 <script>
-const video = document.getElementById("video");
-const canvas = document.createElement("canvas");
-const ctx = canvas.getContext("2d");
+const video=document.getElementById("video");
+const canvas=document.createElement("canvas");
+const ctx=canvas.getContext("2d");
 
-let stream = null;
-let running = false;
-let busy = false;
-let mode = "alphabet";
-let lastPrediction = null;
-let lastConfirmed = "";
-let stableCount = 0;
-let chart = null;
-let avatarScene, avatarCamera, avatarRenderer;
-let handGroups = [];
-let lastLandmarkCall = 0;
-let landmarkBusy = false;
+let stream=null;
+let running=false;
+let busy=false;
+let mode="alphabet";
+let lastPrediction=null;
+let lastConfirmed="";
+let stableCount=0;
+let chart=null;
 
-const connections = [
+let avatarScene=null;
+let avatarCamera=null;
+let avatarRenderer=null;
+let handGroups=[];
+
+let lastLandmarkCall=0;
+let landmarkBusy=false;
+
+let lastPredictionCall=0;
+
+const connections=[
  [0,1],[1,2],[2,3],[3,4],
  [0,5],[5,6],[6,7],[7,8],
  [5,9],[9,10],[10,11],[11,12],
@@ -379,54 +335,78 @@ const connections = [
  [0,17]
 ];
 
-function api(url, options={}) {
- return fetch(url, options).then(async r => {
-  const data = await r.json();
-  if(!r.ok) throw new Error(data.error || "Request failed");
+function api(url,options={}){
+ return fetch(url,options).then(async r=>{
+  const data=await r.json();
+  if(!r.ok)throw new Error(data.error||"Request failed");
   return data;
  });
 }
 
+
+// ---------------- HEALTH ----------------
+
 async function healthCheck(){
  try{
-  const d = await api("/api/health");
-  document.getElementById("systemStatus").textContent =
-   d.status.toUpperCase();
-  document.getElementById("device").textContent =
-   d.device || "--";
-  document.getElementById("wordClasses").textContent =
-   d.classes?.word ?? "--";
+  const d=await api("/api/health");
 
-  document.getElementById("systemStatus").style.color =
-   d.word && d.alphabet ? "#00e59b" : "#ffbd59";
+  document.getElementById("systemStatus").textContent=
+   (d.status||"ONLINE").toUpperCase();
+
+  document.getElementById("device").textContent=d.device||"--";
+
+  document.getElementById("wordClasses").textContent=
+   d.classes?.word??"--";
+
+  document.getElementById("systemStatus").style.color=
+   d.word&&d.alphabet?"#00e59b":"#ffbd59";
+
  }catch(e){
   document.getElementById("systemStatus").textContent="OFFLINE";
  }
 }
 
-function setMode(value){
- mode=value;
- document.querySelectorAll(".mode").forEach(x=>x.classList.remove("active"));
- document.getElementById("mode"+value.charAt(0).toUpperCase()+value.slice(1))
-  .classList.add("active");
 
- document.getElementById("selectedMode").textContent =
+// ---------------- MODE ----------------
+
+function setMode(value){
+ if(mode===value)return;
+
+ mode=value;
+
+ document.querySelectorAll(".mode").forEach(x=>{
+  x.classList.remove("active");
+ });
+
+ const selected=document.getElementById(
+  "mode"+value.charAt(0).toUpperCase()+value.slice(1)
+ );
+
+ if(selected)selected.classList.add("active");
+
+ document.getElementById("selectedMode").textContent=
   value.toUpperCase()+" RECOGNITION";
 
  resetRecognition();
-
- if(running){
-  stopCamera();
-  startCamera();
- }
 }
+
+
+// ---------------- CAMERA ----------------
 
 async function startCamera(){
  try{
-  if(stream) stopCamera();
+  if(running)return;
 
-  stream = await navigator.mediaDevices.getUserMedia({
-   video:{width:{ideal:640},height:{ideal:480},facingMode:"user"},
+  if(!navigator.mediaDevices?.getUserMedia){
+   throw new Error("Camera requires HTTPS or localhost.");
+  }
+
+  stream=await navigator.mediaDevices.getUserMedia({
+   video:{
+    width:{ideal:480},
+    height:{ideal:360},
+    facingMode:"user"
+   },
    audio:false
   });
 
@@ -435,14 +415,17 @@ async function startCamera(){
 
   video.style.display="block";
   document.getElementById("placeholder").style.display="none";
+
   document.getElementById("cameraStatus").textContent="CAMERA ONLINE";
 
   running=true;
   tick();
+
  }catch(e){
   alert("Camera access failed: "+e.message);
  }
 }
+
 
 function stopCamera(){
  running=false;
@@ -454,26 +437,39 @@ function stopCamera(){
 
  video.srcObject=null;
  video.style.display="none";
+
  document.getElementById("placeholder").style.display="block";
  document.getElementById("cameraStatus").textContent="CAMERA OFFLINE";
+
  document.getElementById("handStatus").textContent="SEARCHING";
+ document.getElementById("handInfo").textContent=
+  "Waiting for hand landmarks...";
 }
 
+
 function captureFrame(){
- if(!video.videoWidth) return null;
+ if(!video.videoWidth)return Promise.resolve(null);
 
- canvas.width=480;
- canvas.height=Math.round(480*video.videoHeight/video.videoWidth);
+ const width=Math.min(video.videoWidth,360);
+ const height=Math.round(width*video.videoHeight/video.videoWidth);
 
- ctx.drawImage(video,0,0,canvas.width,canvas.height);
+ canvas.width=width;
+ canvas.height=height;
+
+ ctx.drawImage(video,0,0,width,height);
 
  return new Promise(resolve=>{
-  canvas.toBlob(resolve,"image/jpeg",0.75);
+  canvas.toBlob(resolve,"image/jpeg",0.65);
  });
 }
 
+
+// ---------------- RECOGNITION LOOP ----------------
+
 async function tick(){
- if(!running) return;
+ if(!running)return;
+
+ const now=Date.now();
 
  if(!busy){
   busy=true;
@@ -482,25 +478,30 @@ async function tick(){
    const blob=await captureFrame();
 
    if(blob){
-    await sendPrediction(blob);
-
-    if(Date.now()-lastLandmarkCall>400 && !landmarkBusy){
-     lastLandmarkCall=Date.now();
-     sendLandmarks(blob);
+    if(now-lastPredictionCall>=600){
+     lastPredictionCall=now;
+     sendPrediction(blob);
     }
+
+    
    }
+
   }catch(e){
-   console.error(e);
+   console.error("Camera loop:",e);
   }finally{
    busy=false;
   }
  }
 
- if(running) setTimeout(tick,180);
+ if(running)setTimeout(tick,250);
 }
+
+
+// ---------------- PREDICTION ----------------
 
 async function sendPrediction(blob){
  const form=new FormData();
+
  form.append("image",blob,"frame.jpg");
  form.append("mode",mode);
  form.append("source","webcam");
@@ -508,21 +509,32 @@ async function sendPrediction(blob){
  const start=performance.now();
 
  try{
-  const d=await api("/api/predict",{method:"POST",body:form});
+  const d=await api("/api/predict",{
+   method:"POST",
+   body:form
+  });
 
-  document.getElementById("inferenceTime").textContent =
-   (d.ms ?? (performance.now()-start).toFixed(1))+" ms";
+  document.getElementById("inferenceTime").textContent=
+   (d.ms??(performance.now()-start).toFixed(1))+" ms";
 
-  if(d.ready && d.label){
+  // Alphabet and number predictors do not return "ready".
+  // Word predictor returns ready=false until sequence collection completes.
+
+  if(d.label&&d.ready!==false){
    showPrediction(d);
   }else if(mode==="word"){
-   document.getElementById("predictionMessage").textContent =
+   document.getElementById("predictionMessage").textContent=
     "Collecting hand movement sequence...";
+  }else{
+   document.getElementById("predictionMessage").textContent=
+    "No hand detected. Show your hand clearly.";
   }
+
  }catch(e){
   document.getElementById("predictionMessage").textContent=e.message;
  }
 }
+
 
 function showPrediction(d){
  const confidence=Math.round((d.confidence||0)*100);
@@ -530,21 +542,28 @@ function showPrediction(d){
  document.getElementById("prediction").textContent=d.label;
  document.getElementById("confidenceText").textContent=confidence+"%";
  document.getElementById("confidenceBar").style.width=confidence+"%";
+
  document.getElementById("predictionMessage").textContent=
   "AI prediction received successfully.";
 
- if(lastPrediction===d.label) stableCount++;
- else{
+ if(lastPrediction===d.label){
+  stableCount++;
+ }else{
   lastPrediction=d.label;
   stableCount=1;
+  lastConfirmed="";
  }
 
- if(stableCount>=3 && lastConfirmed!==d.label){
+ if(stableCount>=3&&lastConfirmed!==d.label){
   lastConfirmed=d.label;
+
   document.getElementById("predictionMessage").textContent=
-   "Stable sign detected · Ready to add.";
+   "Stable sign detected Â· Ready to add.";
  }
 }
+
+
+// ---------------- ADD SIGN ----------------
 
 async function addSign(){
  if(!lastPrediction){
@@ -553,6 +572,7 @@ async function addSign(){
  }
 
  const label=lastPrediction;
+
  const confidence=parseInt(
   document.getElementById("confidenceText").textContent
  )/100;
@@ -562,23 +582,30 @@ async function addSign(){
    method:"POST",
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify({
-    label,
-    confidence,
-    ms:parseFloat(document.getElementById("inferenceTime").textContent)||0,
-    mode,
+    label:label,
+    confidence:confidence,
+    ms:parseFloat(
+     document.getElementById("inferenceTime").textContent
+    )||0,
+    mode:mode,
     source:"webcam"
    })
   });
 
   const box=document.getElementById("sentence");
+
   box.value+=(box.value?" ":"")+label;
 
   refreshStats();
   refreshHistory();
+
  }catch(e){
   alert(e.message);
  }
 }
+
+
+// ---------------- RESET ----------------
 
 async function resetRecognition(){
  lastPrediction=null;
@@ -589,10 +616,17 @@ async function resetRecognition(){
  document.getElementById("confidenceText").textContent="0%";
  document.getElementById("confidenceBar").style.width="0%";
 
+ document.getElementById("inferenceTime").textContent="-- ms";
+ document.getElementById("predictionMessage").textContent=
+  "Waiting for prediction...";
+
  try{
   await api("/api/reset-word",{method:"POST"});
  }catch(e){}
 }
+
+
+// ---------------- LANDMARKS ----------------
 
 async function sendLandmarks(blob){
  landmarkBusy=true;
@@ -601,16 +635,21 @@ async function sendLandmarks(blob){
   const form=new FormData();
   form.append("image",blob,"frame.jpg");
 
-  const d=await api("/api/landmarks",{method:"POST",body:form});
+  const d=await api("/api/landmarks",{
+   method:"POST",
+   body:form
+  });
 
   updateAvatar(d.hands||[]);
 
   document.getElementById("handStatus").textContent=
-   d.hands_detected ? d.hands_detected+" HAND(S) DETECTED":"NO HAND";
+   d.hands_detected?
+   d.hands_detected+" HAND(S) DETECTED":
+   "NO HAND";
 
   document.getElementById("handInfo").textContent=
-   d.hands_detected ?
-   "MediaPipe tracking active · "+d.hands_detected+" detected":
+   d.hands_detected?
+   "MediaPipe tracking active Â· "+d.hands_detected+" detected":
    "Show your hand in front of the camera.";
 
  }catch(e){
@@ -626,18 +665,27 @@ async function sendLandmarks(blob){
 function initAvatar(){
  const container=document.getElementById("avatar");
 
+ if(!container||!window.THREE)return;
+
  avatarScene=new THREE.Scene();
  avatarScene.background=new THREE.Color(0x050c19);
 
+ const width=container.clientWidth||300;
+ const height=container.clientHeight||290;
+
  avatarCamera=new THREE.PerspectiveCamera(
-  45,container.clientWidth/container.clientHeight,0.1,100
+  45,width/height,0.1,100
  );
 
  avatarCamera.position.set(0,0,5);
 
- avatarRenderer=new THREE.WebGLRenderer({antialias:true});
- avatarRenderer.setPixelRatio(Math.min(devicePixelRatio,2));
- avatarRenderer.setSize(container.clientWidth,container.clientHeight);
+ avatarRenderer=new THREE.WebGLRenderer({
+  antialias:true,
+  alpha:false
+ });
+
+ avatarRenderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+ avatarRenderer.setSize(width,height);
 
  container.appendChild(avatarRenderer.domElement);
 
@@ -645,20 +693,36 @@ function initAvatar(){
 
  const light=new THREE.PointLight(0x00ddff,3);
  light.position.set(2,3,4);
+
  avatarScene.add(light);
 
- window.addEventListener("resize",()=>{
-  const w=container.clientWidth;
-  const h=container.clientHeight;
-  avatarCamera.aspect=w/h;
-  avatarCamera.updateProjectionMatrix();
-  avatarRenderer.setSize(w,h);
- });
+ window.addEventListener("resize",resizeAvatar);
 
  animateAvatar();
 }
 
+
+function resizeAvatar(){
+ const container=document.getElementById("avatar");
+
+ if(!container||!avatarRenderer||!avatarCamera)return;
+
+ const w=container.clientWidth;
+ const h=container.clientHeight;
+
+ if(!w||!h)return;
+
+ avatarCamera.aspect=w/h;
+ avatarCamera.updateProjectionMatrix();
+
+ avatarRenderer.setSize(w,h);
+}
+
+
+// ---------------- TWO-HAND SMOOTH AVATAR ----------------
+
 function createHand(){
+
  const group=new THREE.Group();
 
  const boneMaterial=new THREE.MeshStandardMaterial({
@@ -678,83 +742,158 @@ function createHand(){
  const joints=[];
  const bones=[];
 
+ // Create 21 hand joints
  for(let i=0;i<21;i++){
+
   const mesh=new THREE.Mesh(
-   new THREE.SphereGeometry(0.045,12,12),
+   new THREE.SphereGeometry(0.045,8,8),
    jointMaterial
   );
+
   group.add(mesh);
   joints.push(mesh);
  }
 
+ // Create finger connections
  connections.forEach(()=>{
-  const geometry=new THREE.CylinderGeometry(0.018,0.018,1,8);
-  const mesh=new THREE.Mesh(geometry,boneMaterial);
+
+  const mesh=new THREE.Mesh(
+   new THREE.CylinderGeometry(0.018,0.018,1,6),
+   boneMaterial
+  );
+
   group.add(mesh);
   bones.push(mesh);
+
  });
 
- group.userData={joints,bones};
+ group.userData={
+  joints,
+  bones,
+  initialized:false
+ };
+
  avatarScene.add(group);
 
  return group;
 }
 
+
+// Update both hands with smooth movement
 function updateAvatar(hands){
- while(handGroups.length<hands.length){
+
+ if(!avatarScene)return;
+
+ if(!Array.isArray(hands))hands=[];
+
+ // Maximum two hands
+ const visibleHands=Math.min(hands.length,2);
+
+ // Create additional hand when required
+ while(handGroups.length<visibleHands){
   handGroups.push(createHand());
  }
 
  handGroups.forEach((group,index)=>{
-  if(index>=hands.length){
+
+  // Hide unused hands
+  if(index>=visibleHands){
+
    group.visible=false;
+   group.userData.initialized=false;
+
+   return;
+  }
+
+  const points=hands[index]?.landmarks;
+
+  if(!points||points.length<21){
+
+   group.visible=false;
+   group.userData.initialized=false;
+
    return;
   }
 
   group.visible=true;
 
-  const points=hands[index].landmarks;
   const {joints,bones}=group.userData;
 
+  // Smooth motion interpolation
+  const smoothing=0.45;
+
   points.forEach((p,i)=>{
-   joints[i].position.set(
+
+   const target=new THREE.Vector3(
     -(p[0]-0.5)*3,
     -(p[1]-0.5)*3,
     -p[2]*2
    );
+
+   // First frame: direct positioning
+   if(!group.userData.initialized){
+
+    joints[i].position.copy(target);
+
+   }else{
+
+    // Following frames: smooth movement
+    joints[i].position.lerp(target,smoothing);
+
+   }
+
   });
 
+  group.userData.initialized=true;
+
+  // Update bones
   connections.forEach(([a,b],i)=>{
+
    const start=joints[a].position;
    const end=joints[b].position;
 
-   const direction=new THREE.Vector3().subVectors(end,start);
+   const direction=new THREE.Vector3()
+    .subVectors(end,start);
+
    const length=direction.length();
 
-   bones[i].position.copy(start).add(end).multiplyScalar(0.5);
+   bones[i].position.copy(start)
+    .add(end)
+    .multiplyScalar(0.5);
+
    bones[i].scale.set(1,length,1);
-   bones[i].quaternion.setFromUnitVectors(
-    new THREE.Vector3(0,1,0),direction.normalize()
-   );
+
+   if(length>0.0001){
+
+    bones[i].quaternion.setFromUnitVectors(
+     new THREE.Vector3(0,1,0),
+     direction.normalize()
+    );
+
+   }
+
   });
+
  });
+
 }
+
 
 function animateAvatar(){
  requestAnimationFrame(animateAvatar);
 
- if(avatarRenderer){
+ if(avatarRenderer&&avatarScene&&avatarCamera){
   avatarRenderer.render(avatarScene,avatarCamera);
  }
 }
 
 
-// ---------------- SENTENCE ----------------
+// ---------------- SENTENCE BUILDER ----------------
 
 function speakSentence(){
  const text=document.getElementById("sentence").value.trim();
 
- if(!text) return;
+ if(!text)return;
 
  speechSynthesis.cancel();
 
@@ -765,16 +904,21 @@ function speakSentence(){
  speechSynthesis.speak(utterance);
 }
 
+
 function clearSentence(){
  document.getElementById("sentence").value="";
 }
 
+
 function removeLast(){
  const box=document.getElementById("sentence");
  const parts=box.value.trim().split(/\s+/);
+
  parts.pop();
+
  box.value=parts.join(" ");
 }
+
 
 async function copySentence(){
  const text=document.getElementById("sentence").value;
@@ -788,7 +932,7 @@ async function copySentence(){
 }
 
 
-// ---------------- SPEECH RECOGNITION ----------------
+// ---------------- VOICE RECOGNITION ----------------
 
 function startSpeechRecognition(){
  const SpeechRecognition=
@@ -811,6 +955,7 @@ function startSpeechRecognition(){
   const text=e.results[0][0].transcript;
 
   const box=document.getElementById("sentence");
+
   box.value+=(box.value?" ":"")+text;
 
   document.getElementById("voiceStatus").textContent=
@@ -823,8 +968,9 @@ function startSpeechRecognition(){
  };
 
  recognition.onend=()=>{
-  if(document.getElementById("voiceStatus").textContent==="Listening...")
+  if(document.getElementById("voiceStatus").textContent==="Listening..."){
    document.getElementById("voiceStatus").textContent="Listening stopped.";
+  }
  };
 
  recognition.start();
@@ -834,10 +980,13 @@ function startSpeechRecognition(){
 // ---------------- ANALYTICS ----------------
 
 function initChart(){
- const ctx=document.getElementById("analyticsChart");
+ const element=document.getElementById("analyticsChart");
 
- chart=new Chart(ctx,{
+ if(!element||!window.Chart)return;
+
+ chart=new Chart(element,{
   type:"bar",
+
   data:{
    labels:[],
    datasets:[{
@@ -847,32 +996,50 @@ function initChart(){
     borderRadius:5
    }]
   },
+
   options:{
    responsive:true,
-   plugins:{legend:{display:false}},
+
+   plugins:{
+    legend:{display:false}
+   },
+
    scales:{
-    x:{ticks:{color:"#9bb1ce"},grid:{display:false}},
-    y:{ticks:{color:"#9bb1ce"},grid:{color:"#263650"}}
+    x:{
+     ticks:{color:"#9bb1ce"},
+     grid:{display:false}
+    },
+
+    y:{
+     ticks:{color:"#9bb1ce"},
+     grid:{color:"#263650"}
+    }
    }
   }
  });
 }
 
+
 async function refreshStats(){
  try{
   const d=await api("/api/stats");
 
-  document.getElementById("totalPredictions").textContent=d.total;
-  document.getElementById("avgTime").textContent=d.average_ms+" ms";
+  document.getElementById("totalPredictions").textContent=d.total??0;
 
-  chart.data.labels=d.top_labels.map(x=>x.label);
-  chart.data.datasets[0].data=d.top_labels.map(x=>x.count);
-  chart.update();
+  document.getElementById("avgTime").textContent=
+   (d.average_ms??0)+" ms";
+
+  if(chart&&d.top_labels){
+   chart.data.labels=d.top_labels.map(x=>x.label);
+   chart.data.datasets[0].data=d.top_labels.map(x=>x.count);
+   chart.update();
+  }
 
  }catch(e){
-  console.error(e);
+  console.error("Stats error:",e);
  }
 }
+
 
 async function refreshHistory(){
  try{
@@ -895,14 +1062,18 @@ async function refreshHistory(){
   `).join("");
 
  }catch(e){
-  console.error(e);
+  console.error("History error:",e);
  }
 }
 
+
 function escapeHTML(value){
  return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",
-  '"':"&quot;","'":"&#39;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  }[c]));
 }
 
@@ -910,8 +1081,8 @@ function escapeHTML(value){
 // ---------------- INITIALIZE ----------------
 
 window.addEventListener("DOMContentLoaded",()=>{
- initAvatar();
  initChart();
+
  healthCheck();
  refreshStats();
  refreshHistory();
@@ -920,6 +1091,7 @@ window.addEventListener("DOMContentLoaded",()=>{
  setInterval(refreshStats,10000);
  setInterval(refreshHistory,10000);
 });
+
 </script>
 
 </body>
